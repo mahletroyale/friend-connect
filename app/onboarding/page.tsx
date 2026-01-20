@@ -31,14 +31,18 @@ export default function OnboardingPage() {
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
 
-    const payload = {
-      name: name.trim(),
-      city: city.trim(),
-      interests,
-    };
+    const trimmedName = name.trim();
+    const trimmedCity = city.trim();
+
+    if (!trimmedName || !trimmedCity) {
+      setStatus("idle");
+      return;
+    }
+
+    const payload = { name: trimmedName, city: trimmedCity, interests };
 
     try {
-      localStorage.setItem("fc_profile", JSON.stringify(payload));
+      localStorage.setItem("friendconnect_profile", JSON.stringify(payload));
       setStatus("saved");
       router.push("/discover");
     } catch (error) {
